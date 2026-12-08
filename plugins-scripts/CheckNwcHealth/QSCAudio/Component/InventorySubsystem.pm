@@ -77,12 +77,3 @@ sub check {
   }
 }
 
-sub dump {
-  my ($self) = @_;
-  printf "inventory device %s (%s) status is %s%s\n",
-      $self->{invDeviceName} || $self->{flat_indices},
-      $self->{invDeviceType} || 'unknown type',
-      defined($self->{invDeviceStatus}) ? $self->{invDeviceStatus} : 'unknown',
-      defined($self->{invDeviceStatusValue}) ?
-          sprintf(' (value %s)', $self->{invDeviceStatusValue}) : '';
-}

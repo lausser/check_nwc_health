@@ -21,7 +21,7 @@ sub finish {
   $self->{ceqfpUtilTimeInterval} = $self->mibs_and_oids_definition(
       'CISCO-ENTITY-QFP-MIB', 'CiscoQfpTimeInterval', $self->{indices}->[1]);
   $self->{entPhysicalName} = $self->get_snmp_object('ENTITY-MIB', 'entPhysicalName', $self->{indices}->[0]);
-  $self->{name} = $self->{entPhysicalName};
+  $self->{name} = $self->{entPhysicalName} || $self->{flat_indices};
   $self->{usage} = $self->{ceqfpUtilProcessingLoad};
 }
 
