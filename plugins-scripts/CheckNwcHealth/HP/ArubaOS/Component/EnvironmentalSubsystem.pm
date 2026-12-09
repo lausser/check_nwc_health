@@ -21,11 +21,15 @@ sub check {
   $self->{storage_subsystem}->check();
   $self->add_info(sprintf "temperature is %s", $self->{wlsxSysExtInternalTemparature});
   if ($self->{wlsxSysExtInternalTemparature} =~ /\(.*\)/ &&
-      $self->{wlsxSysExtInternalTemparature} !~ /normal/i) {
+      $self->{wlsxSysExtInternalTemparature} !~ /(invalid|normal)/i) {
     # -1.00 degrees Celsius (NORMAL)
     # wenn kein "(irgendwas)" enthalten ist, dann gibt's wahrsch. eh keinen
     # status, also ignorieren. und warum -1 grad normal sein sollen, muss
     # mir auch mal einer erklaeren.
+    # Sowas ist auch aufgetaucht: 28.50 degrees Celsius (Invalid)
+    # Was an 28 Grad verkehrt sein soll, kann mir auch keiner erklären.
+    # "Most likely, your platform has no limit table for this old object." das nehme ich mal hin und erkläre
+    # "invalid" zu "passt schon".
     $self->add_warning();
   }
   $self->reduce_messages("environmental hardware working fine");
