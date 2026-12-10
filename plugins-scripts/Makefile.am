@@ -13,6 +13,7 @@ GL_MODULES=\
   ../GLPlugin/lib/Monitoring/GLPlugin/SNMP/MibsAndOids/MIB2MIB.pm \
   ../GLPlugin/lib/Monitoring/GLPlugin/SNMP/MibsAndOids/SNMPFRAMEWORKMIB.pm \
   ../GLPlugin/lib/Monitoring/GLPlugin/SNMP/MibsAndOids/ACALARMMIB.pm \
+  ../GLPlugin/lib/Monitoring/GLPlugin/SNMP/MibsAndOids/ACS8000MIB.pm \
   ../GLPlugin/lib/Monitoring/GLPlugin/SNMP/MibsAndOids/ACFAULTTC.pm \
   ../GLPlugin/lib/Monitoring/GLPlugin/SNMP/MibsAndOids/ACGATEWAY.pm \
   ../GLPlugin/lib/Monitoring/GLPlugin/SNMP/MibsAndOids/ACKPIMIB.pm \
@@ -643,6 +644,9 @@ EXTRA_MODULES=\
   CheckNwcHealth/Zpesystems/NodeGrid/Components/MemSubsystem.pm \
   CheckNwcHealth/Zpesystems/NodeGrid.pm \
   CheckNwcHealth/Zpesystems.pm \
+  CheckNwcHealth/Avocent/ACS8000/Component/EnvironmentalSubsystem.pm \
+  CheckNwcHealth/Avocent/ACS8000.pm \
+  CheckNwcHealth/Avocent.pm \
   CheckNwcHealth/Device.pm
 
 SED=/bin/sed

@@ -252,6 +252,11 @@ sub classify {
         # sysObjectID from ZPE-PRODUCTS-MIB. Both are already known here,
         # so this costs no extra SNMP request for other devices.
         $self->rebless('CheckNwcHealth::Zpesystems');
+      } elsif ($self->implements_mib('ACS8000-MIB')) {
+        # Avocent (Vertiv) devices: the sysDescr matches no earlier
+        # probe, so probe for the vendor MIB the device answers. The
+        # vendor class fine-tunes to the model.
+        $self->rebless('CheckNwcHealth::Avocent');
       } elsif ($self->{productname} =~ /^Linux/i) {
         $self->rebless('CheckNwcHealth::Server::Linux');
       } else {
